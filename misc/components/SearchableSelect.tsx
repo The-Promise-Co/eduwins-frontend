@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronDown, Loader2, Search } from 'lucide-react';
 
@@ -16,6 +17,13 @@ interface SearchableSelectProps {
   placeholder?: string;
   loading?: boolean;
   className?: string;
+  /** Optional node rendered inside the trigger, before the label. */
+  icon?: ReactNode;
+  /** Extra classes for the trigger button (use !important utilities to override defaults). */
+  triggerClassName?: string;
+  disabled?: boolean;
+  /** Show the raw option value in the dropdown list (hidden automatically when it equals the label). */
+  showValue?: boolean;
 }
 
 interface DropdownRect {
@@ -32,6 +40,10 @@ export default function SearchableSelect({
   placeholder = 'Select…',
   loading = false,
   className = '',
+  icon,
+  triggerClassName = '',
+  disabled = false,
+  showValue = true,
 }: SearchableSelectProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -67,6 +79,7 @@ export default function SearchableSelect({
   }, [options, query]);
 
   const toggle = () => {
+    if (disabled) return;
     if (!open && buttonRef.current) {
       const r = buttonRef.current.getBoundingClientRect();
       const maxHeight = Math.min(280, window.innerHeight - 24);
@@ -169,7 +182,9 @@ export default function SearchableSelect({
             >
               <span className="flex items-center justify-between gap-3">
                 <span>{opt.label}</span>
-                <span className="text-[10px] font-medium text-gray-400 shrink-0">{opt.value}</span>
+                {showValue && opt.value !== opt.label && (
+                  <span className="text-[10px] font-medium text-gray-400 shrink-0">{opt.value}</span>
+                )}
               </span>
             </button>
           ))
@@ -184,10 +199,14 @@ export default function SearchableSelect({
         ref={buttonRef}
         type="button"
         onClick={toggle}
-        className="w-full flex items-center justify-between gap-2 px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#FFB81C] transition bg-white"
+        disabled={disabled}
+        className={`w-full flex items-center justify-between gap-2 px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#FFB81C] transition bg-white ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${triggerClassName}`}
       >
-        <span className={selected ? 'text-gray-800 font-medium' : 'text-gray-400'}>
-          {selected ? selected.label : placeholder}
+        <span className="flex items-center gap-1.5 min-w-0">
+          {icon}
+          <span className={`truncate ${selected ? 'text-gray-800 font-medium' : 'text-gray-400'}`}>
+            {selected ? selected.label : placeholder}
+          </span>
         </span>
         {loading ? (
           <Loader2 size={16} className="text-gray-400 animate-spin shrink-0" />

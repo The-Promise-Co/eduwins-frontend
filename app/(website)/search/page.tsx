@@ -22,6 +22,7 @@ import MessageTutorModal from '@/misc/components/MessageTutorModal';
 import { TeacherProfile } from '@/misc/types';
 import { useSubjects } from '@/app/app/courses/misc/api';
 import { useStates, useLgas } from '@/misc/hooks/api/locations';
+import SearchableSelect from '@/misc/components/SearchableSelect';
 
 /* ─── colour helpers for avatar gradients ─── */
 const GRADIENT_COLORS = [
@@ -206,6 +207,8 @@ function EmptyState({ query }: { query: string }) {
 }
 
 /* ─── Page Content ─── */
+type FilterKey = 'search' | 'locationState' | 'locationLga' | 'maxRate' | 'minRating' | 'subject' | 'certified';
+
 function SearchContent() {
   const searchParams = useSearchParams();
   const [filters, setFilters] = useState({
@@ -213,10 +216,12 @@ function SearchContent() {
     locationState: '',
     locationLga: '',
     maxRate: '',
+    minRating: '',
+    subject: '',
+    certified: '',
   });
   const [debouncedSearch, setDebouncedSearch] = useState(filters.search);
   const [submittedFilters, setSubmittedFilters] = useState(filters);
-  const [showFilters, setShowFilters] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => setDebouncedSearch(filters.search), 300);
@@ -235,15 +240,52 @@ function SearchContent() {
   const states = statesQuery.data || [];
   const lgas = lgasQuery.data || [];
 
+  /* ── filter bar constants ── */
+  const RATE_MAX = 100000;
+  const stateOptions = [{ value: '', label: 'All States' }, ...states.map((s) => ({ value: s, label: s }))];
+  const lgaOptions = [{ value: '', label: 'All LGAs' }, ...lgas.map((l) => ({ value: l, label: l }))];
+  const subjectsQuery = useSubjects();
+  const subjectOptions = [{ value: '', label: 'All Subjects' }, ...(subjectsQuery.data || []).map((s) => ({ value: s.id, label: s.name }))];
+  const ratingOptions = [
+    { value: '', label: 'Any Rating' },
+    { value: '4.5', label: '4.5+ Stars' },
+    { value: '4.0', label: '4.0+ Stars' },
+    { value: '3.5', label: '3.5+ Stars' },
+    { value: '3.0', label: '3.0+ Stars' },
+  ];
+  const rateValue = Number(filters.maxRate) || 0;
+  const rateLabel = rateValue === 0 ? 'Any rate' : `Up to ₦${rateValue.toLocaleString()}`;
+
+  const activePillClasses = '!bg-[#001A72]/5 !border-[#001A72]/30 [&_span]:!text-[#001A72]';
+  const idlePillClasses = '!border-gray-200 hover:!border-gray-300';
+
+  const applyFilters = () => setSubmittedFilters(filters);
+
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmittedFilters(filters);
+    applyFilters();
   };
 
-  const clearFilter = (key: 'search' | 'locationState' | 'locationLga' | 'maxRate') =>
+  const clearFilter = (key: FilterKey) =>
     setFilters((f) => ({ ...f, [key]: '' }));
 
-  const activeFilters = Object.entries(filters).filter(([_, v]) => v);
+  // Chips represent applied filters: removing one takes effect immediately.
+  const clearAppliedFilter = (key: FilterKey) => {
+    setFilters((f) => ({ ...f, [key]: '' }));
+    setSubmittedFilters((f) => ({ ...f, [key]: '' }));
+  };
+
+  const clearAllFilters = () => {
+    const empty = { search: '', locationState: '', locationLga: '', maxRate: '', minRating: '', subject: '', certified: '' };
+    setFilters(empty);
+    setSubmittedFilters(empty);
+  };
+
+  // Pill shows an amber dot when its pending value differs from what's applied.
+  const pillDirty = (key: FilterKey) =>
+    filters[key] !== submittedFilters[key];
+
+  const activeFilters = Object.entries(submittedFilters).filter(([_, v]) => v);
 
   return (
     <div className="min-h-screen bg-white">
@@ -288,68 +330,12 @@ function SearchContent() {
               )}
             </div>
             <button
-              type="button"
-              onClick={() => setShowFilters((v) => !v)}
-              className="flex items-center justify-center gap-2 bg-white/10 border border-white/20 text-white font-semibold px-5 py-3.5 rounded-2xl hover:bg-white/20 transition"
-            >
-              <SlidersHorizontal size={16} />
-              Filters
-            </button>
-            <button
               type="submit"
               className="bg-[#FFB81C] text-[#001A72] font-black px-7 py-3.5 rounded-2xl hover:bg-[#ffd06f] transition flex items-center justify-center gap-2 shadow-lg whitespace-nowrap"
             >
               Search <ArrowRight size={16} />
             </button>
           </form>
-
-          {/* expanded filters */}
-          {showFilters && (
-            <div className="mt-4 grid sm:grid-cols-3 gap-3 max-w-3xl">
-              <div className="relative">
-                <MapPin size={16} className="absolute left-3.5 top-3.5 text-[#001A72] shrink-0 pointer-events-none" />
-                <select
-                  value={filters.locationState}
-                  onChange={(e) => setFilters((f) => ({ ...f, locationState: e.target.value, locationLga: '' }))}
-                  className="w-full bg-white rounded-2xl pl-10 pr-4 py-3.5 text-sm text-gray-800 border border-white/20 shadow-lg outline-none appearance-none cursor-pointer"
-                >
-                  <option value="">All States</option>
-                  {states.map((s) => (
-                    <option key={s} value={s}>{s}</option>
-                  ))}
-                </select>
-              </div>
-              <div className="relative">
-                <MapPin size={16} className="absolute left-3.5 top-3.5 text-[#001A72] shrink-0 pointer-events-none" />
-                <select
-                  value={filters.locationLga}
-                  onChange={(e) => setFilters((f) => ({ ...f, locationLga: e.target.value }))}
-                  disabled={!filters.locationState}
-                  className="w-full bg-white rounded-2xl pl-10 pr-4 py-3.5 text-sm text-gray-800 border border-white/20 shadow-lg outline-none appearance-none cursor-pointer disabled:bg-gray-100 disabled:cursor-not-allowed"
-                >
-                  <option value="">All LGAs</option>
-                  {lgas.map((l) => (
-                    <option key={l} value={l}>{l}</option>
-                  ))}
-                </select>
-              </div>
-              <div className="flex items-center gap-3 bg-white rounded-2xl px-4 py-3.5 shadow-lg">
-                <Banknote size={16} className="text-[#001A72] shrink-0" />
-                <input
-                  type="number"
-                  value={filters.maxRate}
-                  onChange={(e) => setFilters((f) => ({ ...f, maxRate: e.target.value }))}
-                  placeholder="Max hourly rate (₦)"
-                  className="flex-1 text-sm text-gray-800 placeholder-gray-400 bg-transparent outline-none"
-                />
-                {filters.maxRate && (
-                  <button type="button" onClick={() => clearFilter('maxRate')} className="text-gray-300 hover:text-gray-500 transition">
-                    <X size={14} />
-                  </button>
-                )}
-              </div>
-            </div>
-          )}
         </div>
 
         {/* wave */}
@@ -359,6 +345,150 @@ function SearchContent() {
           </svg>
         </div>
       </section>
+
+      {/* ── Sticky filter bar ── */}
+      <div className="sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-3">
+          <SlidersHorizontal size={16} className="text-[#001A72] shrink-0 hidden sm:block" />
+
+          <div
+            role="group"
+            aria-label="Search filters"
+            className="flex items-center gap-2 flex-1 min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {/* State pill */}
+            <div className="relative shrink-0 w-36">
+              <SearchableSelect
+                options={stateOptions}
+                value={filters.locationState}
+                onChange={(v) => setFilters((f) => ({ ...f, locationState: v, locationLga: '' }))}
+                placeholder="All States"
+                icon={<MapPin size={14} className="shrink-0" />}
+                triggerClassName={`!rounded-full !py-1.5 !pl-3.5 !pr-3 !text-[13px] !font-semibold ${
+                  filters.locationState
+                    ? '!bg-[#001A72]/5 !border-[#001A72]/30 [&_span]:!text-[#001A72]'
+                    : '!border-gray-200 hover:!border-gray-300'
+                }`}
+              />
+              {pillDirty('locationState') && <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#FFB81C] ring-2 ring-white z-10" />}
+            </div>
+
+            {/* LGA pill */}
+            <div className="relative shrink-0 w-32">
+              <SearchableSelect
+                options={lgaOptions}
+                value={filters.locationLga}
+                onChange={(v) => setFilters((f) => ({ ...f, locationLga: v }))}
+                placeholder="All LGAs"
+                loading={lgasQuery.isLoading}
+                disabled={!filters.locationState}
+                icon={<MapPin size={14} className="shrink-0" />}
+                triggerClassName={`!rounded-full !py-1.5 !pl-3.5 !pr-3 !text-[13px] !font-semibold ${
+                  filters.locationLga
+                    ? '!bg-[#001A72]/5 !border-[#001A72]/30 [&_span]:!text-[#001A72]'
+                    : '!border-gray-200 hover:!border-gray-300'
+                }`}
+              />
+              {pillDirty('locationLga') && <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#FFB81C] ring-2 ring-white z-10" />}
+            </div>
+
+            {/* Max rate slider pill */}
+            <div className={`relative shrink-0 flex items-center gap-2.5 rounded-full border pl-3.5 pr-4 py-2 transition focus-within:ring-2 focus-within:ring-[#001A72]/15 ${
+              filters.maxRate
+                ? 'border-[#001A72]/30 bg-[#001A72]/5 text-[#001A72]'
+                : 'border-gray-200 text-gray-600 hover:border-gray-300'
+            }`}
+            >
+              <Banknote size={14} className="shrink-0" />
+              <span aria-live="polite" className="text-[13px] font-bold whitespace-nowrap">
+                {rateLabel}
+              </span>
+              <input
+                type="range"
+                min={0}
+                max={RATE_MAX}
+                step={500}
+                value={rateValue}
+                onChange={(e) => {
+                  const v = e.target.value;
+                  setFilters((f) => ({ ...f, maxRate: v === '0' ? '' : v }));
+                }}
+                aria-label="Maximum hourly rate in Naira"
+                className="w-24 sm:w-32 accent-[#FFB81C] cursor-pointer focus:outline-none"
+              />
+              {pillDirty('maxRate') && <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#FFB81C] ring-2 ring-white" />}
+            </div>
+
+            {/* Rating pill */}
+            <div className="relative shrink-0 w-32">
+              <SearchableSelect
+                options={ratingOptions}
+                value={filters.minRating}
+                onChange={(v) => setFilters((f) => ({ ...f, minRating: v }))}
+                placeholder="Any Rating"
+                showValue={false}
+                icon={<Star size={14} className="shrink-0" />}
+                triggerClassName={`!rounded-full !py-1.5 !pl-3.5 !pr-3 !text-[13px] !font-semibold ${
+                  filters.minRating ? activePillClasses : idlePillClasses
+                }`}
+              />
+              {pillDirty('minRating') && <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#FFB81C] ring-2 ring-white z-10" />}
+            </div>
+
+            {/* Subject pill */}
+            <div className="relative shrink-0 w-36">
+              <SearchableSelect
+                options={subjectOptions}
+                value={filters.subject}
+                onChange={(v) => setFilters((f) => ({ ...f, subject: v }))}
+                placeholder="All Subjects"
+                showValue={false}
+                loading={subjectsQuery.isLoading}
+                icon={<BookOpen size={14} className="shrink-0" />}
+                triggerClassName={`!rounded-full !py-1.5 !pl-3.5 !pr-3 !text-[13px] !font-semibold ${
+                  filters.subject ? activePillClasses : idlePillClasses
+                }`}
+              />
+              {pillDirty('subject') && <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#FFB81C] ring-2 ring-white z-10" />}
+            </div>
+
+            {/* Certified toggle pill */}
+            <button
+              type="button"
+              onClick={() => setFilters((f) => ({ ...f, certified: f.certified ? '' : 'true' }))}
+              aria-pressed={Boolean(filters.certified)}
+              className={`relative shrink-0 flex items-center gap-1.5 rounded-full border pl-3.5 pr-4 py-2 text-[13px] font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#001A72]/15 ${
+                filters.certified
+                  ? 'border-[#001A72]/30 bg-[#001A72]/5 text-[#001A72]'
+                  : 'border-gray-200 text-gray-600 hover:border-gray-300'
+              }`}
+            >
+              <CheckCircle2 size={14} className="shrink-0" />
+              Certified
+              {pillDirty('certified') && <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#FFB81C] ring-2 ring-white" />}
+            </button>
+          </div>
+
+          {/* Apply — outside the scroll area so it stays visible */}
+          <button
+            type="button"
+            onClick={applyFilters}
+            className="shrink-0 bg-[#FFB81C] text-[#001A72] text-sm font-bold px-4 py-2 rounded-full hover:bg-[#ffd06f] transition shadow-sm"
+          >
+            Apply
+          </button>
+
+          {activeFilters.length > 0 && (
+            <button
+              type="button"
+              onClick={clearAllFilters}
+              className="shrink-0 text-xs font-semibold text-gray-400 hover:text-red-500 transition whitespace-nowrap"
+            >
+              Clear all
+            </button>
+          )}
+        </div>
+      </div>
 
       {/* ── Results area ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -372,14 +502,21 @@ function SearchContent() {
                 locationState: 'State',
                 locationLga: 'LGA',
                 maxRate: 'Max Rate',
+                minRating: 'Rating',
+                subject: 'Subject',
+                certified: 'Certified',
               };
+              const displayValue = key === 'certified' ? 'Yes'
+                : key === 'minRating' ? `${value}+`
+                : key === 'subject' ? (subjectOptions.find((o) => o.value === value)?.label ?? value)
+                : value;
               return (
                 <span
                   key={key}
                   className="flex items-center gap-1.5 bg-[#001A72]/5 border border-[#001A72]/10 text-[#001A72] text-xs font-semibold px-3 py-1.5 rounded-full"
                 >
-                  {labels[key] || key}: {value}
-                  <button onClick={() => clearFilter(key as any)} className="hover:text-red-500 transition">
+                  {labels[key] || key}: {displayValue}
+                  <button onClick={() => clearAppliedFilter(key as any)} aria-label={`Remove ${labels[key] || key} filter`} className="hover:text-red-500 transition">
                     <X size={12} />
                   </button>
                 </span>
