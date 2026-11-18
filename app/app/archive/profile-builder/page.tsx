@@ -9,7 +9,6 @@ import { User } from '@/misc/types';
 interface ProfileCompletion {
   completionPercentage: number;
   nextStep: string;
-  isPremium: boolean;
   completion: {
     headshot: boolean;
     videoIntro: boolean;
@@ -201,16 +200,16 @@ export default function ProfileBuilderPage(): ReactElement {
               <h3 className="text-2xl font-black mb-8">🚀 Your Professional Path</h3>
               <div className="grid md:grid-cols-3 gap-10">
                 <Step number="1" title="Get Verified" text="Submit files to build trust with parents." active />
-                <Step number="2" title="Go Premium" text="Unlock the marketplace and higher rates." active={completion?.completionPercentage === 100} />
-                <Step number="3" title="Earn Big" text="Upload premium content & earn passive income." active={completion?.isPremium} />
+                <Step number="2" title="Build Your Profile" text="Unlock the marketplace and higher rates." active={completion?.completionPercentage === 100} />
+                <Step number="3" title="Grow & Earn" text="Add courses and grow your student base." active={completion?.completionPercentage === 100} />
               </div>
 
-              {completion?.completionPercentage === 100 && !completion.isPremium && (
+              {completion?.completionPercentage === 100 && (
                 <button
-                  onClick={() => router.push('/premium-subscription')}
+                  onClick={() => router.push('/app/subscription')}
                   className="mt-12 w-full bg-[#FFB81C] text-[#001A72] py-5 rounded-2xl font-black text-xl hover:bg-[#FFB81C]/90 transition shadow-lg shadow-[#FFB81C]/20 hover:-translate-y-1"
                 >
-                  UPGRADE TO PREMIUM NOW
+                  VIEW SUBSCRIPTION PLANS
                 </button>
               )}
             </div>

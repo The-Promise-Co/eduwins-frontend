@@ -106,29 +106,29 @@ const FAQ_DATA = [
       },
       {
         q: 'What are the platform fees?',
-        a: 'Eduwins takes a flat 20% commission on every lesson. This fee covers platform maintenance, marketing to bring you more students, secure payment processing, and dedicated support for both you and your students.'
+        a: 'Eduwins takes a flat 30% commission on every lesson — you keep the other 70%. This fee covers platform maintenance, marketing to bring you more students, secure payment processing, and dedicated support for both you and your students.'
       }
     ]
   },
   {
-    category: 'Premium Features',
+    category: 'Subscriptions',
     icon: Sparkles,
     items: [
       {
-        q: 'How do I earn more with Premium?',
-        a: 'Premium tutors can upload paid subject videos and teaching materials. You set your own prices, and earnings are higher for premium tiers.'
+        q: 'How do tutor subscriptions work?',
+        a: 'Every tutor starts on the Free plan. You can upgrade to Silver, Gold, or Platinum with prepaid terms of 1, 3, 6, or 12 months — longer terms cost less per month. Each tier raises your limits and adds benefits like better search visibility and priority support.'
       },
       {
-        q: 'What happens to my content if I cancel my subscription?',
-        a: "Your uploaded content remains available for sale, but you won't be able to upload new premium materials or access advanced analytics until you renew."
+        q: 'What happens to my content when my subscription expires?',
+        a: 'Your courses and lessons stay live for your students — nothing is deleted. You simply return to Free plan limits, so you can create new content once you have room again or subscribe to take the limits off.'
       },
       {
         q: 'Can I switch between plans?',
-        a: 'Yes! You can upgrade or downgrade your subscription plan at any time. Changes will typically take effect at the start of your next billing cycle.'
+        a: 'Yes. Upgrading or switching takes effect immediately from your purchase date — the new term starts right away, and your new limits apply instantly.'
       },
       {
-        q: 'Is there a free trial for Premium?',
-        a: "We don't currently offer a free trial, but our platform remains free for basic tutoring. You can upgrade to Premium whenever you're ready to scale your teaching business."
+        q: 'Is there a free trial?',
+        a: "There's no trial needed — the Free plan is a permanent tier with real limits (2 active courses, 50 minutes of video) that you can use for as long as you like. Upgrade whenever you're ready to scale."
       }
     ]
   }
@@ -139,7 +139,7 @@ export default function FAQPage() {
     'General': 0,
     'For Students': null,
     'For Tutors': null,
-    'Premium Features': null
+    'Subscriptions': null
   });
   const [searchQuery, setSearchQuery] = useState('');
 

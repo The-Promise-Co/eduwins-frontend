@@ -16,7 +16,12 @@ const formatDate = (value?: string | null) => {
 const getPendingReward = (referral: ReferralItem) => {
   if (referral.rewardAmount) return Number(referral.rewardAmount);
   if (referral.subscription) return referral.subscription.rewardAmount;
-  return referral.pendingRewardEstimates?.monthly?.reward || 0;
+  return (
+    referral.pendingRewardEstimates?.platinum?.reward
+    || referral.pendingRewardEstimates?.gold?.reward
+    || referral.pendingRewardEstimates?.silver?.reward
+    || 0
+  );
 };
 
 function ReferralTable({ referrals, emptyText }: { referrals: ReferralItem[]; emptyText: string }) {

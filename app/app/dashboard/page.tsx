@@ -94,8 +94,8 @@ const FEATURE_CARDS: FeatureCard[] = [
   {
     icon: Gem,
     title: 'Subscription',
-    description: 'Manage your premium subscription features to earn more.',
-    href: '/app/premium-subscription',
+    description: 'Manage your plan, billing term, and tutor benefits.',
+    href: '/app/subscription',
     color: 'bg-rose-50 border-rose-100',
     role: 'teacher',
   },

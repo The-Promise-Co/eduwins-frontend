@@ -24,7 +24,7 @@ export interface ReferralItem {
   status: 'pending' | 'subscribed';
   rewardCredited: boolean;
   subscription: ReferralSubscription | null;
-  pendingRewardEstimates: Record<string, { price: number; reward: number }> | null;
+  pendingRewardEstimates: Record<string, { reward: number }> | null;
 }
 
 export interface ReferralSummary {

@@ -92,7 +92,6 @@ export interface TeacherProfile extends Partial<User> {
   locationState?: string | null;
   locationLga?: string | null;
   locationArea?: string | null;
-  is_premium?: boolean;
   referralCode?: string;
   referralCount?: number;
   createdAt?: string;
@@ -193,17 +192,6 @@ export interface ProgressReport {
   score?: number;
   comments?: string;
   status: 'Submitted' | 'Draft';
-}
-
-export interface PremiumContent {
-  id: string;
-  title: string;
-  description: string;
-  price: number;
-  type: 'video' | 'material';
-  url: string;
-  teacherId: string;
-  thumbnailUrl?: string;
 }
 
 export interface VaultItem {

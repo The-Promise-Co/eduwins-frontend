@@ -107,7 +107,7 @@ export const useCreateCourse = () => {
 
 export const useEnrollCourse = (id: string) => {
   const queryClient = useQueryClient();
-  return useMutation<EnrollCourseResponse, unknown, { email?: string; callback_url?: string } | void>({
+  return useMutation<EnrollCourseResponse, unknown, { email?: string } | void>({
     mutationFn: async (data) => {
       const response = await api.post<EnrollCourseResponse>(`/courses/${id}/enroll`, data || {});
       return response.data;

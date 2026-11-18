@@ -334,7 +334,6 @@ export default function SchedulePage() {
         email: user.email,
         amount,
         booking_id: booking.id,
-        callback_url: `${window.location.origin}/bookings/payment/confirm`,
       });
       const url = result.authorizationUrl || result.authorization_url;
       if (!url) {
@@ -969,7 +968,6 @@ export default function SchedulePage() {
           <div className="flex flex-col items-center gap-3 rounded-3xl border border-gray-100 bg-white p-8 shadow-xl">
             <Loader2 size={32} className="animate-spin text-[#001A72]" />
             <p className="text-sm font-black text-[#001A72]">Starting payment...</p>
-            <p className="text-xs text-gray-400">Redirecting to Paystack</p>
           </div>
         </div>
       )}

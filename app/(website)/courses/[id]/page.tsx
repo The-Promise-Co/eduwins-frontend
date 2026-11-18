@@ -62,7 +62,6 @@ export default function PublicCourseDetailPage() {
       setPayError(null);
       const result = await enrollMutation.mutateAsync({
         email: user?.email,
-        callback_url: `${window.location.origin}/courses/payment/confirm`,
       });
 
       if (result.requiresPayment) {

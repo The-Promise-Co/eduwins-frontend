@@ -1,7 +1,6 @@
 export interface ProfileCompletion {
   completionPercentage: number;
   nextStep: string;
-  isPremium: boolean;
   completion: {
     photo?: boolean;
     profile_picture?: boolean;

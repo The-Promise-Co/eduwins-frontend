@@ -29,7 +29,7 @@ const REASONS = [
   {
     icon: Banknote,
     title: 'Earn What You Deserve',
-    desc: 'Set your own hourly rate. Tutors keep 80% of every lesson. No hidden cuts, no surprise deductions — full transparency.',
+    desc: 'Set your own hourly rate. Tutors keep 70% of every lesson. No hidden cuts, no surprise deductions — full transparency.',
     color: 'text-emerald-500',
     bg: 'bg-emerald-50',
   },
@@ -57,14 +57,14 @@ const REASONS = [
   {
     icon: TrendingUp,
     title: 'Grow Your Reputation',
-    desc: 'Students leave verified reviews after every session. A strong rating unlocks higher visibility, more bookings, and premium features.',
+    desc: 'Students leave verified reviews after every session. A strong rating unlocks higher visibility, more bookings, and better plan benefits.',
     color: 'text-amber-500',
     bg: 'bg-amber-50',
   },
   {
     icon: Award,
-    title: 'Premium Earning Tools',
-    desc: 'Upload paid video lessons, publish teaching materials, and earn passive income while you sleep — exclusively for Premium tutors.',
+    title: 'Grow With Subscription Tiers',
+    desc: 'Start free and upgrade to Silver, Gold, or Platinum for more courses, more video, better search visibility, and priority support.',
     color: 'text-rose-500',
     bg: 'bg-rose-50',
   },
@@ -102,7 +102,7 @@ const TESTIMONIALS = [
   {
     name: 'Tunde Adewale',
     subject: 'Physics & Chemistry Tutor · Ibadan',
-    quote: "The premium video upload feature changed my life. Students buy my recorded lessons even when I'm not online.",
+    quote: "Upgrading to Gold put my courses in front of so many more students. The priority search placement made all the difference.",
     initials: 'TA',
     color: 'from-emerald-600 to-emerald-800',
   },
@@ -111,7 +111,7 @@ const TESTIMONIALS = [
 const FAQS = [
   {
     q: 'Is it free to join as a tutor?',
-    a: 'Yes — creating an account and listing your profile is completely free. We only earn when you earn: a transparent 20% platform fee per lesson.',
+    a: 'Yes — creating an account and listing your profile is completely free. We only earn when you earn: a transparent 30% platform fee per lesson. See the full breakdown on our tutor pricing page.',
   },
   {
     q: 'How and when do I get paid?',

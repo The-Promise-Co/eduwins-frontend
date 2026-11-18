@@ -62,7 +62,7 @@ export default function AppSidebar({ collapsed, onToggle, locked = false, isMobi
 
   const otherItems = [
     { label: 'Referrals', href: '/app/referrals', icon: Users },
-    ...(user?.role == 'teacher' ? [{ label: 'Subscription', href: '/app/premium-subscription', icon: Gem }] : []),
+    ...(user?.role == 'teacher' ? [{ label: 'Subscription', href: '/app/subscription', icon: Gem }] : []),
     // { label: 'Settings', href: '/app/profile/settings', icon: Settings },
   ];
 

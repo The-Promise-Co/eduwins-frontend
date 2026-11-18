@@ -8,11 +8,10 @@ interface NavItem {
   label: string;
   href: string;
   role?: string;
-  premiumOnly?: boolean;
 }
 
 interface DashboardNavigationProps {
-  user: (User & { is_premium?: boolean }) | null;
+  user: User | null;
 }
 
 export default function DashboardNavigation({ user }: DashboardNavigationProps) {
@@ -21,7 +20,7 @@ export default function DashboardNavigation({ user }: DashboardNavigationProps) 
   const navItems: NavItem[] = [
     { label: 'Dashboard', href: '/app/dashboard' },
     { label: 'Edit Profile', href: '/app/profile' },
-    { label: 'Premium', href: '/app/premium-subscription', role: 'teacher' },
+    { label: 'Subscription', href: '/app/subscription', role: 'teacher' },
     { label: 'Welfare Fund', href: '/app/welfare-fund', role: 'teacher' },
     { label: 'View Schedule', href: '/app/schedule' },
     { label: 'Earnings', href: '/app/earnings', role: 'teacher' },
@@ -34,7 +33,6 @@ export default function DashboardNavigation({ user }: DashboardNavigationProps) 
         <div className="flex gap-0 overflow-x-auto">
           {navItems.map((item) => {
             if (item.role && user?.role !== item.role) return null;
-            if (item.premiumOnly && !user?.is_premium) return null;
 
             const isActive = pathname === item.href;
 

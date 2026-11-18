@@ -220,7 +220,7 @@ export default function HomePage(): ReactElement {
             {[
               { icon: ShieldCheck, title: 'Secure & Safe', desc: 'OTP verification & filtered chat keep every interaction safe and trusted.', color: 'text-emerald-400', bg: 'bg-emerald-400/10' },
               { icon: Star, title: 'Trusted Tutors', desc: 'Dynamic trust scores based on real student reviews and lesson history.', color: 'text-[#FFB81C]', bg: 'bg-[#FFB81C]/10' },
-              { icon: Banknote, title: 'Fair Payments', desc: 'Secure escrow — tutors keep 80%, fully transparent with no hidden fees.', color: 'text-blue-400', bg: 'bg-blue-400/10' },
+              { icon: Banknote, title: 'Fair Payments', desc: 'Secure escrow — tutors keep 70%, fully transparent with no hidden fees.', color: 'text-blue-400', bg: 'bg-blue-400/10' },
               { icon: CalendarCheck, title: 'Flexible Scheduling', desc: 'Book lessons around your routine with tutors available online and in person.', color: 'text-purple-400', bg: 'bg-purple-400/10' },
             ].map(({ icon: Icon, title, desc, color, bg }) => (
               <div key={title} className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition">

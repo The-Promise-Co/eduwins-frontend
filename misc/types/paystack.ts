@@ -9,7 +9,6 @@ export interface InitializeCoursePaymentPayload {
   email: string;
   amount: number;
   course_id: string;
-  callback_url?: string;
 }
 
 export interface VerifyPaymentResponse {
@@ -25,7 +24,6 @@ export interface InitializeBookingPaymentPayload {
   email: string;
   amount: number;
   booking_id: string;
-  callback_url?: string;
 }
 
 export interface BookingPaymentQuote {

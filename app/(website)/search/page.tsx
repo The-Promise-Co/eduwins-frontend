@@ -14,6 +14,7 @@ import {
   BookOpen,
   ArrowRight,
   Sparkles,
+  Gem,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useTeacherSearch } from '@/misc/hooks/api/teachers';
@@ -77,6 +78,8 @@ interface ResultCardProps {
     fullName?: string;
     subject?: string;
     ratingAvg?: number | string;
+    featured?: boolean;
+    searchRank?: string;
   };
   searchTerm: string;
 }
@@ -159,6 +162,13 @@ function ResultCard({ teacher, searchTerm }: ResultCardProps) {
           <div className="flex items-center gap-1.5 mb-3">
             <CheckCircle2 size={12} className="text-emerald-500 shrink-0" />
             <span className="text-[10px] font-bold text-emerald-700">Verified Tutor</span>
+          </div>
+        )}
+
+        {(teacher.featured || teacher.searchRank === 'priority' || teacher.searchRank === 'premium') && (
+          <div className="flex items-center gap-1.5 mb-3">
+            <Gem size={12} className="text-[#b98a10] shrink-0" />
+            <span className="text-[10px] font-bold text-[#b98a10]">Featured Teacher</span>
           </div>
         )}
 

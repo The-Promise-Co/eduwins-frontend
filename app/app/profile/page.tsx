@@ -72,7 +72,6 @@ function buildTutorCompletion(user: TeacherProfile | null, formData: Record<stri
   return {
     completionPercentage: Math.round((completed / PROFILE_STEPS.length) * 100),
     nextStep: nextIncomplete ? `Add ${nextIncomplete.label.toLowerCase()}` : 'Profile complete',
-    isPremium: Boolean(apiCompletion?.isPremium || mergedUser.is_premium),
     completion,
   };
 }
