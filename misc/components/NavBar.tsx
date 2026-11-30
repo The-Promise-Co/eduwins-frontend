@@ -106,6 +106,10 @@ export default function NavBar() {
                 About
               </Link>
 
+              <Link href="/events" className={`px-3 py-2 rounded-lg text-sm font-semibold ${isActiveNavLink('/events') ? 'text-[#001A72]' : 'text-gray-700'} hover:text-[#001A72] hover:bg-[#001A72]/5 transition`}>
+                Events
+              </Link>
+
               {/* Contact dropdown */}
               <div className="relative group">
                 <button className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:text-[#001A72] hover:bg-[#001A72]/5 transition">
@@ -205,6 +209,7 @@ export default function NavBar() {
               <Link href="/courses" onClick={() => setMobileOpen(false)} className={`block px-3 py-2.5 rounded-xl text-sm font-semibold ${isActiveNavLink('/courses') ? 'text-[#001A72]' : 'text-gray-700'} hover:bg-[#001A72]/5 hover:text-[#001A72]`}>Courses</Link>
               <Link href="/for-parents" onClick={() => setMobileOpen(false)} className={`block px-3 py-2.5 rounded-xl text-sm font-semibold ${isActiveNavLink('/for-parents') ? 'text-[#001A72]' : 'text-gray-700'} hover:bg-[#001A72]/5 hover:text-[#001A72]`}>For Parents</Link>
               <Link href="/about" onClick={() => setMobileOpen(false)} className={`block px-3 py-2.5 rounded-xl text-sm font-semibold ${isActiveNavLink('/about') ? 'text-[#001A72]' : 'text-gray-700'} hover:bg-[#001A72]/5 hover:text-[#001A72]`}>About</Link>
+              <Link href="/events" onClick={() => setMobileOpen(false)} className={`block px-3 py-2.5 rounded-xl text-sm font-semibold ${isActiveNavLink('/events') ? 'text-[#001A72]' : 'text-gray-700'} hover:bg-[#001A72]/5 hover:text-[#001A72]`}>Events</Link>
 
               {/* Mobile subjects */}
               <div className="px-3 pt-3 pb-2">
