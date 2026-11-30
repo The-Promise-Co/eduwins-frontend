@@ -28,6 +28,12 @@
 
 .workshop-page a {
   color: inherit;
+  text-decoration: underline;
+}
+
+.workshop-page .btn,
+.workshop-page .btn-outline {
+  text-decoration: none;
 }
 
 .workshop-page .wrap {

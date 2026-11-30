@@ -89,7 +89,7 @@ export default function NavBar() {
             </Link>
 
             {/* Desktop Nav */}
-            <div className="hidden md:flex items-center gap-1">
+            <div className="hidden lg:flex items-center gap-1">
               <Link href="/search" className={`px-3 py-2 rounded-lg text-sm font-semibold ${isActiveNavLink('/search') ? 'text-[#001A72]' : 'text-gray-700'} hover:text-[#001A72] hover:bg-[#001A72]/5 transition`}>
                 Find a Tutor
               </Link>
@@ -137,7 +137,7 @@ export default function NavBar() {
             </div>
 
             {/* Right actions */}
-            <div className="hidden md:flex items-center gap-2">
+            <div className="hidden lg:flex items-center gap-2">
               {/* Search icon */}
               <button
                 onClick={() => setSearchOpen(true)}
@@ -181,7 +181,7 @@ export default function NavBar() {
             </div>
 
             {/* Mobile: search + hamburger */}
-            <div className="flex items-center gap-2 md:hidden">
+            <div className="flex items-center gap-2 lg:hidden">
               <button
                 onClick={() => setSearchOpen(true)}
                 className="w-9 h-9 flex items-center justify-center rounded-xl border border-gray-200 text-gray-500"
@@ -202,7 +202,7 @@ export default function NavBar() {
 
         {/* Mobile drawer */}
         {mobileOpen && (
-          <div className="md:hidden border-t border-gray-100 bg-white">
+          <div className="lg:hidden border-t border-gray-100 bg-white">
             <div className="max-w-7xl mx-auto px-4 py-4 space-y-1">
               <Link href="/" onClick={() => setMobileOpen(false)} className={`block px-3 py-2.5 rounded-xl text-sm font-semibold ${pathname === '/' ? 'text-[#001A72]' : 'text-gray-700'} hover:bg-[#001A72]/5 hover:text-[#001A72]`}>Home</Link>
               <Link href="/search" onClick={() => setMobileOpen(false)} className={`block px-3 py-2.5 rounded-xl text-sm font-semibold ${isActiveNavLink('/search') ? 'text-[#001A72]' : 'text-gray-700'} hover:bg-[#001A72]/5 hover:text-[#001A72]`}>Find a Tutor</Link>

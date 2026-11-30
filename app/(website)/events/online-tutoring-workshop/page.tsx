@@ -387,7 +387,7 @@ export default function OnlineTutoringWorkshopPage(): ReactElement {
           <h2>
             Your knowledge has value.
             <br />
-            Let&apos;s help it reach more learners.
+            Let’s help it reach more learners.
           </h2>
           <p>
             Join the pioneer tutor community for orientation, practical learning
@@ -395,7 +395,7 @@ export default function OnlineTutoringWorkshopPage(): ReactElement {
             experiences.
           </p>
           <a className="btn" href={WHATSAPP_CTA}>
-            I&apos;m interested — contact Eduwins
+            I’m interested — contact Eduwins
           </a>
           <p style={{ fontSize: 13, marginTop: 18 }}>
             Website:{' '}

@@ -102,7 +102,7 @@ export default function EventsPage(): ReactElement {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-amber-600">
+              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-amber-700">
                 What&apos;s coming up
               </p>
               <h2 className="mt-2 text-2xl font-black tracking-tight text-[#001A72] md:text-3xl">
@@ -144,14 +144,10 @@ export default function EventsPage(): ReactElement {
                       className="h-full min-h-[260px] w-full object-cover"
                       loading="lazy"
                     />
-                    <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[#FFB81C] px-3 py-1 text-[10px] font-black uppercase tracking-wide text-[#001A72] shadow-sm">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#001A72]" />
-                      Upcoming
-                    </span>
                   </div>
 
                   <div className="flex flex-col p-6 md:p-8">
-                    <p className="text-[11px] font-black uppercase tracking-[0.16em] text-amber-600">
+                    <p className="text-[11px] font-black uppercase tracking-[0.16em] text-amber-700">
                       {event.kicker}
                     </p>
                     <h3 className="mt-2 text-2xl font-black tracking-tight text-[#001A72] md:text-3xl">
@@ -161,7 +157,7 @@ export default function EventsPage(): ReactElement {
                       {event.description}
                     </p>
 
-                    <div className="mt-6 grid gap-4 sm:grid-cols-3">
+                    <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                       {[
                         { icon: CalendarDays, label: 'Date', value: event.date },
                         { icon: Clock, label: 'Time', value: event.time },
@@ -172,7 +168,7 @@ export default function EventsPage(): ReactElement {
                             <Icon size={15} />
                           </span>
                           <div>
-                            <p className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                            <p className="text-[10px] font-bold uppercase tracking-wide text-gray-500">
                               {label}
                             </p>
                             <p className="mt-0.5 text-sm font-semibold text-gray-800">
