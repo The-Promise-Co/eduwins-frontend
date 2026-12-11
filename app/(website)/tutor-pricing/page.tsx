@@ -8,7 +8,6 @@ import {
   Gem,
   Minus,
   Search,
-  Sparkles,
   AlertCircle,
 } from 'lucide-react';
 import { useSubscriptionPlans } from '@/misc/hooks/api/subscriptions';
@@ -434,17 +433,9 @@ export default function TutorPricingPage(): ReactElement {
             )}
           </div>
 
-          <p className="text-center text-xs text-gray-400 mt-8 flex items-center justify-center gap-1.5">
-            <Sparkles size={12} className="text-[#FFB81C]" />
-            Longer terms cost less per month — switch or upgrade any time from your dashboard.
-          </p>
-
           {/* ── fee note: the service fee's one soft home on this page ── */}
           <div className="max-w-3xl mx-auto mt-12 bg-gray-50 border border-gray-100 rounded-2xl p-6 sm:p-8 text-center">
-            <p className="text-sm text-gray-600 leading-relaxed">
-              A <span className="font-bold text-[#001A72]">30% service fee</span> applies per completed lesson — on a ₦5,000 lesson, ₦3,500 lands in your wallet.
-            </p>
-            <div className="flex flex-wrap justify-center gap-2 mt-4">
+            <div className="flex flex-wrap justify-center gap-2">
               {FEE_COVERS.map((item) => (
                 <span key={item} className="text-xs font-semibold text-gray-500 bg-white border border-gray-100 rounded-full px-3 py-1">
                   {item}
