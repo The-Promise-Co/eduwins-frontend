@@ -368,11 +368,11 @@ export default function SchedulePage() {
     try {
       await api.post('/livekit/token', { booking_id: booking.id });
       router.push(`/app/session/${booking.id}`);
+      // Keep the button loading until the session page mounts and this page unmounts.
     } catch (err: any) {
       const msg = err.response?.data?.error || 'Failed to validate session. Please try again.';
       setJoinSessionError(msg);
       setJoinSessionBooking(booking);
-    } finally {
       setJoiningSessionId(null);
     }
   };
